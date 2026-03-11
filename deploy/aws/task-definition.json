@@ -1,0 +1,40 @@
+{
+  "family": "coreset-core-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "__EXECUTION_ROLE_ARN__",
+  "containerDefinitions": [
+    {
+      "name": "coreset-core-api",
+      "image": "__IMAGE_URI__",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 4000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "PORT", "value": "4000" },
+        { "name": "MONGODB_URI", "value": "__MONGODB_URI__" },
+        { "name": "JWT_SECRET", "value": "__JWT_SECRET__" },
+        { "name": "CORS_ORIGINS", "value": "__CORS_ORIGINS__" },
+        { "name": "GOOGLE_CLIENT_ID", "value": "__GOOGLE_CLIENT_ID__" },
+        { "name": "GOOGLE_CLIENT_SECRET", "value": "__GOOGLE_CLIENT_SECRET__" },
+        { "name": "GOOGLE_CALLBACK_URL", "value": "__GOOGLE_CALLBACK_URL__" },
+        { "name": "FRONTEND_URL", "value": "__FRONTEND_URL__" },
+        { "name": "NODE_ENV", "value": "production" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/coreset-core-api",
+          "awslogs-region": "__REGION__",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

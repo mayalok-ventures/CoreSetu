@@ -1,0 +1,19 @@
+{
+  "name": "@repo/shared",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "exports": {
+    "./hooks/useAuth": "./hooks/useAuth.tsx",
+    "./hooks/useFeed": "./hooks/useFeed.ts",
+    "./lib/api-client": "./lib/api-client.ts",
+    "./types/feed": "./types/feed.ts",
+    "./types/user": "./types/user.ts",
+    "./types/auth": "./types/auth.ts"
+  },
+  "dependencies": {
+    "axios": "*"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}

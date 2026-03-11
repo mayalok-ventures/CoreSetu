@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+tsconfig.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Database
+*.db
+
+# Logs
+*.log
+backend_out.txt
+backend_err.txt
+dev_out.txt
+dev_err.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Turbo
+.turbo/
+
+# Uploads
+backend/core-api/uploads/
+
+# Deploy resolved config (contains secrets)
+deploy/aws/task-def-resolved.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Wrangler
+.wrangler/
