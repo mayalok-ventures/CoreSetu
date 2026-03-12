@@ -9,7 +9,7 @@ const getBaseURL = () => {
     return process.env.NEXT_PUBLIC_API_URL;
   }
   if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
-    return 'http://coreset-api-alb-2142716096.ap-south-1.elb.amazonaws.com';
+    return 'https://coresetu.com/api';
   }
   return 'http://localhost:4000';
 };
