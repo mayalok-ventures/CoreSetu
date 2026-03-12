@@ -18,7 +18,7 @@ export default function GoogleAuthCallback() {
         }
 
         exchangedRef.current = true;
-        const redirectUri = `${window.location.origin}/auth/callback`;
+        const redirectUri = `${window.location.origin}/auth/google/callback`;
 
         apiClient.post('/auth/google/token', { code, redirectUri }, { timeout: 15000 })
             .then(res => {

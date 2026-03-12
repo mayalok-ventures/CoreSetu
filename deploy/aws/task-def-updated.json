@@ -21,8 +21,8 @@
         { "name": "MONGODB_URI", "value": "mongodb+srv://mayalokventures:mflica2026@cluster0.j988j68.mongodb.net/coreset-app" },
         { "name": "JWT_SECRET", "value": "daada190e2f129d19f923048d4a43107c4ef466c660951a21eeca089d9d022da5181401c41ceb5418b0c0cdf000aa334d49f660a108c209a5db62741e7527877" },
         { "name": "CORS_ORIGINS", "value": "https://coresetu.com,https://www.coresetu.com,https://coresetu.pages.dev,http://localhost:3000" },
-        { "name": "GOOGLE_CLIENT_ID", "value": "6750906250-nkfq7atnpe8g49jsbrhtsrslcgeq28kv.apps.googleusercontent.com" },
-        { "name": "GOOGLE_CLIENT_SECRET", "value": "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" },
+        { "name": "GOOGLE_CLIENT_ID", "value": "6750906250-dtin51q0uodgp9rirad69far0p7md50e.apps.googleusercontent.com" },
+        { "name": "GOOGLE_CLIENT_SECRET", "value": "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" },
         { "name": "FRONTEND_URL", "value": "https://coresetu.com" },
         { "name": "NODE_ENV", "value": "production" }
       ],

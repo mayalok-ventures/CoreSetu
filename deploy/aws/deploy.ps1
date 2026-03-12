@@ -6,10 +6,10 @@ param(
     [string]$MongoUri = "mongodb+srv://mayalokventures_db_user:ygD5FQi7fIPYg3jR@cluster0.j988j68.mongodb.net/coreset-app",
     [string]$JwtSecret = "coresetu_prod_jwt_7f9a27c4e1b84c2f9d52a1b6f3809d17",
     [string]$CorsOrigins = "https://coresetu.com,https://coresetu.pages.dev,http://localhost:3000",
-    [string]$GoogleClientId = "6750906250-nkfq7atnpe8g49jsbrhtsrslcgeq28kv.apps.googleusercontent.com",
-    [string]$GoogleClientSecret = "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",
+    [string]$GoogleClientId = "6750906250-dtin51q0uodgp9rirad69far0p7md50e.apps.googleusercontent.com",
+    [string]$GoogleClientSecret = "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",
     [string]$FrontendUrl = "https://coresetu.com",
-    [string]$ClusterName = "coreset-cluster",
+    [string]$ClusterName = "Cluster0",
     [string]$ServiceName = "coreset-core-api-service",
     [string]$RepoName = "coreset-core-api"
 )
