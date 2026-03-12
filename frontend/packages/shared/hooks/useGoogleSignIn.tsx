@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { setAuthToken } from '../lib/api-client';
 import { useAuth } from './useAuth';
 
-const GOOGLE_CLIENT_ID = '6750906250-nkfq7atnpe8g49jsbrhtsrslcgeq28kv.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 const POPUP_WIDTH = 500;
 const POPUP_HEIGHT = 600;
 
