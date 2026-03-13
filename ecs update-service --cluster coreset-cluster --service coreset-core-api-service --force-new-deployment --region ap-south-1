@@ -1,0 +1,637 @@
+{
+    "service": {
+        "serviceArn": "arn:aws:ecs:ap-south-1:034237695834:service/coreset-cluster/coreset-core-api-service",
+        "serviceName": "coreset-core-api-service",
+        "clusterArn": "arn:aws:ecs:ap-south-1:034237695834:cluster/coreset-cluster",
+        "loadBalancers": [
+            {
+                "targetGroupArn": "arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9",
+                "containerName": "coreset-core-api",
+                "containerPort": 4000
+            }
+        ],
+        "serviceRegistries": [],
+        "status": "ACTIVE",
+        "desiredCount": 1,
+        "runningCount": 0,
+        "pendingCount": 0,
+        "launchType": "FARGATE",
+        "platformVersion": "LATEST",
+        "platformFamily": "Linux",
+        "taskDefinition": "arn:aws:ecs:ap-south-1:034237695834:task-definition/coreset-core-api:24",
+        "deploymentConfiguration": {
+            "deploymentCircuitBreaker": {
+                "enable": false,
+                "rollback": false
+            },
+            "maximumPercent": 200,
+            "minimumHealthyPercent": 100,
+            "strategy": "ROLLING",
+            "bakeTimeInMinutes": 0
+        },
+        "deployments": [
+            {
+                "id": "ecs-svc/2420090961707161773",
+                "status": "PRIMARY",
+                "taskDefinition": "arn:aws:ecs:ap-south-1:034237695834:task-definition/coreset-core-api:24",
+                "desiredCount": 0,
+                "pendingCount": 0,
+                "runningCount": 0,
+                "failedTasks": 0,
+                "createdAt": "2026-03-13T01:25:53.600000+05:30",
+                "updatedAt": "2026-03-13T01:25:53.600000+05:30",
+                "launchType": "FARGATE",
+                "platformVersion": "1.4.0",
+                "platformFamily": "Linux",
+                "networkConfiguration": {
+                    "awsvpcConfiguration": {
+                        "subnets": [
+                            "subnet-03407bb44e9c8d342",
+                            "subnet-0b60d093f9f89e32d",
+                            "subnet-0fadd6c1c07a872d2"
+                        ],
+                        "securityGroups": [
+                            "sg-072cf06f31c54fca9"
+                        ],
+                        "assignPublicIp": "ENABLED"
+                    }
+                },
+                "rolloutState": "IN_PROGRESS",
+                "rolloutStateReason": "ECS deployment ecs-svc/2420090961707161773 in progress."
+            },
+            {
+                "id": "ecs-svc/2882825092595165048",
+                "status": "ACTIVE",
+                "taskDefinition": "arn:aws:ecs:ap-south-1:034237695834:task-definition/coreset-core-api:24",
+                "desiredCount": 1,
+                "pendingCount": 0,
+                "runningCount": 0,
+                "failedTasks": 494,
+                "createdAt": "2026-03-11T23:03:37.762000+05:30",
+                "updatedAt": "2026-03-12T23:20:29.828000+05:30",
+                "launchType": "FARGATE",
+                "platformVersion": "1.4.0",
+                "platformFamily": "Linux",
+                "networkConfiguration": {
+                    "awsvpcConfiguration": {
+                        "subnets": [
+                            "subnet-03407bb44e9c8d342",
+                            "subnet-0b60d093f9f89e32d",
+                            "subnet-0fadd6c1c07a872d2"
+                        ],
+                        "securityGroups": [
+                            "sg-072cf06f31c54fca9"
+                        ],
+                        "assignPublicIp": "ENABLED"
+                    }
+                },
+                "rolloutState": "IN_PROGRESS",
+                "rolloutStateReason": "ECS deployment ecs-svc/2882825092595165048 in progress."
+            }
+        ],
+        "roleArn": "arn:aws:iam::034237695834:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+        "events": [
+            {
+                "id": "ccb3065c-a202-4be9-a619-e8840a2946ec",
+                "createdAt": "2026-03-13T01:23:52.203000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "9de5b1bb-4db5-400e-b95b-2bd09602d0b2",
+                "createdAt": "2026-03-13T01:23:52.199000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "2b3a7f71-1414-4e5d-8da4-a12abccaf1ce",
+                "createdAt": "2026-03-13T01:23:12.682000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "f18463a6-f92f-4e83-98e2-bd89a3072c03",
+                "createdAt": "2026-03-13T01:22:44.284000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task b1f4075b15454d98b2b2320f55c05d80)."
+            },
+            {
+                "id": "6e1baa30-2fdd-45e9-957c-c76aff25bcbe",
+                "createdAt": "2026-03-13T01:21:45.284000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "1a2f0584-2ed5-42b0-9c1d-6d44407605fc",
+                "createdAt": "2026-03-13T01:21:45.279000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "c5b2bd66-3e5d-40dc-8ff3-ef90430def77",
+                "createdAt": "2026-03-13T01:21:05.991000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "e60b0f5f-5440-4a8d-95b6-fa360ab63a57",
+                "createdAt": "2026-03-13T01:20:37.732000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 6a62008616c64246a1b65dd4141a90fd)."
+            },
+            {
+                "id": "14700895-b4d5-4eec-9094-ecdf5e59f964",
+                "createdAt": "2026-03-13T01:17:30.081000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "188a61ec-b43c-4d51-97e8-28e1cf1a0144",
+                "createdAt": "2026-03-13T01:17:30.077000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "c0d25e45-c4e9-4eef-8043-471765649269",
+                "createdAt": "2026-03-13T01:16:49.303000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "4d824d69-1811-42d9-a45e-77d20ef29c58",
+                "createdAt": "2026-03-13T01:16:18.638000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task f5fd2c20f5f8482bb3c720035d69e132)."
+            },
+            {
+                "id": "d49ba30a-3201-4b64-892e-15ee03abe2aa",
+                "createdAt": "2026-03-13T01:15:08.245000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "2c1dcb7e-455c-4ad8-a795-0c3a7c240e72",
+                "createdAt": "2026-03-13T01:15:08.240000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "77070659-876a-43b6-8246-694a1f34b34b",
+                "createdAt": "2026-03-13T01:14:38.668000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "ee776ded-638c-476c-a74d-b92513e7c4e8",
+                "createdAt": "2026-03-13T01:14:07.019000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task f7da979a73dd4a67a36a951ab243534c)."
+            },
+            {
+                "id": "49c4762f-e0ea-4eac-9ab6-30fcd5a901b2",
+                "createdAt": "2026-03-13T01:11:06.305000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "c71bb29e-96c7-4a9b-beef-49bbb5b621f7",
+                "createdAt": "2026-03-13T01:11:06.300000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "005756ef-3937-4dee-8075-ed1d5640791f",
+                "createdAt": "2026-03-13T01:10:36.994000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "9e511f36-d0ed-4c30-ba0f-16609c837b81",
+                "createdAt": "2026-03-13T01:10:05.898000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 3a479e67fe8247588a81052d4f16ff94)."
+            },
+            {
+                "id": "dd074083-b69c-48d9-b48e-315e12e977f3",
+                "createdAt": "2026-03-13T01:08:55.528000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "06c1fb38-1230-484e-a236-7819b6cf1648",
+                "createdAt": "2026-03-13T01:08:55.524000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "f46516a9-819e-40bf-89bb-711b15f04988",
+                "createdAt": "2026-03-13T01:08:15.976000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "22b2a413-fd77-463f-b2ce-05b259715798",
+                "createdAt": "2026-03-13T01:07:44.618000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 0b8e14f33d8045a5a71a2e3251b4c6a2)."
+            },
+            {
+                "id": "b4739117-71f0-46df-9fa5-baefc3be7ece",
+                "createdAt": "2026-03-13T01:04:54.784000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "3216bdb7-3a5a-49c6-8505-17204703f3df",
+                "createdAt": "2026-03-13T01:04:54.781000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "bc474977-fbcb-4c0d-98b8-39b8e6961700",
+                "createdAt": "2026-03-13T01:04:15.838000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "eab316c2-2047-46da-a89e-f9a0adb516f5",
+                "createdAt": "2026-03-13T01:03:46.330000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task f67887777c3c4c9a9b2390d0c3befb08)."
+            },
+            {
+                "id": "bc9d11b2-3d4a-488f-96d7-b887f4a411c4",
+                "createdAt": "2026-03-13T01:02:25.992000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "4e249036-54e9-49bf-bb54-08cdb1a6ce60",
+                "createdAt": "2026-03-13T01:02:25.987000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "d7026dd7-add7-4205-a24e-ca9cbe21706c",
+                "createdAt": "2026-03-13T01:01:46.701000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "8950f60e-33a3-478b-b8f1-485927a4a40d",
+                "createdAt": "2026-03-13T01:01:16.501000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 25bc0ddebc7c46acacfdf7257b3c1fe0)."
+            },
+            {
+                "id": "823931bd-12cd-4681-8cad-9024b3d4379e",
+                "createdAt": "2026-03-13T00:58:26.971000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "32fd44e2-f0b1-400e-9267-176ce4384c8b",
+                "createdAt": "2026-03-13T00:58:26.968000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "d517d828-ba64-47c8-8a05-1267af7adec3",
+                "createdAt": "2026-03-13T00:57:47.627000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "c31134ea-86e3-4437-878e-f464e6e266c1",
+                "createdAt": "2026-03-13T00:57:18+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 30f48fce1bda4113a993d91c1cdb72c3)."
+            },
+            {
+                "id": "8613af1b-ff3d-430f-ac83-896511eb8a70",
+                "createdAt": "2026-03-13T00:55:58.313000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "e19e957e-f44d-46ce-924c-f3223c95181e",
+                "createdAt": "2026-03-13T00:55:58.309000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "9c191fe9-dfe6-4ac0-ad48-f799a342cb5a",
+                "createdAt": "2026-03-13T00:55:19.836000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "3ca70e90-cb37-4a38-9d6b-31c622ba0949",
+                "createdAt": "2026-03-13T00:54:49.560000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 112af7f61a8544b0b87d51559ae76c03)."
+            },
+            {
+                "id": "77fef2c5-bb3d-49f8-9a58-4551a3ff5e1e",
+                "createdAt": "2026-03-13T00:52:07.724000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "63f2d78b-de6b-4600-bc68-2c3f55983178",
+                "createdAt": "2026-03-13T00:52:07.720000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "b0701d71-f827-4707-ac30-0f24f3154f70",
+                "createdAt": "2026-03-13T00:51:37.946000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "6854c42e-8fe9-4cae-9137-6ece0adf9941",
+                "createdAt": "2026-03-13T00:51:08.923000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task a35a9275226d4d528b45dd5f0949091d)."
+            },
+            {
+                "id": "eb5c70dd-65d4-4dab-b71b-c561dc9033e9",
+                "createdAt": "2026-03-13T00:49:38.465000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "5e025b43-9116-463a-ba77-0186453dd6de",
+                "createdAt": "2026-03-13T00:49:38.461000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "5f1c05c0-d8cd-44f4-b887-5c3cd693e637",
+                "createdAt": "2026-03-13T00:49:09.231000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "cb07aec8-a38d-4ce2-8480-f0c9e1261221",
+                "createdAt": "2026-03-13T00:48:38.162000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task d2eb4ae5030b4987a4b49ba12dee0e2a)."
+            },
+            {
+                "id": "bb366283-ae71-4a10-84ae-92c40c5c3900",
+                "createdAt": "2026-03-13T00:45:54.389000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "11ec6064-25b5-4813-926c-913ac8bbf0ac",
+                "createdAt": "2026-03-13T00:45:54.385000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "4aac37b2-da7c-4fa9-95ed-a76e459b1389",
+                "createdAt": "2026-03-13T00:45:13.142000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "6b96ff25-9a7f-41f2-a67e-175ebfe04218",
+                "createdAt": "2026-03-13T00:44:43.781000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 4ccd591649c340ff899c5b7d7c7d3121)."
+            },
+            {
+                "id": "96206417-c441-40da-9de9-32a7027bafb1",
+                "createdAt": "2026-03-13T00:43:21.105000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "253c3f73-1493-44f5-a495-1f7c01d16f65",
+                "createdAt": "2026-03-13T00:43:21.101000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "ef27e9bf-b70a-4ea8-af8d-505e63ce0cdf",
+                "createdAt": "2026-03-13T00:42:41.890000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "ea3d9fb2-f6f9-42c2-a7ab-b3daaec4b5b8",
+                "createdAt": "2026-03-13T00:42:12.032000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 8117898ab96a40889a6a9da5e1ef27ec)."
+            },
+            {
+                "id": "6859a6ce-f27e-48f5-9d7d-d9a10400b89e",
+                "createdAt": "2026-03-13T00:39:24.053000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "b2131ecf-b72b-4ea4-b622-116bf45185bc",
+                "createdAt": "2026-03-13T00:39:24.049000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "d2c61282-5fb0-49fb-a3ac-9a8ecdf0fc3e",
+                "createdAt": "2026-03-13T00:38:53.592000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "601f5fb2-73e2-44db-86fc-d961b54efd48",
+                "createdAt": "2026-03-13T00:38:23.908000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 3a536e4dcaed4807bdc4417350bdd481)."
+            },
+            {
+                "id": "9f2e19e0-2bb1-4770-bac9-0bed5cba47c5",
+                "createdAt": "2026-03-13T00:36:54.567000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "cf2da7a0-d400-405d-86e3-2736735ebdc7",
+                "createdAt": "2026-03-13T00:36:54.562000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "1debaee6-69d7-45d8-9567-8506e2c05fa4",
+                "createdAt": "2026-03-13T00:36:15.123000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "eb54d0e9-7ae6-4b0d-8e8e-375bfca87fcc",
+                "createdAt": "2026-03-13T00:35:45.392000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 4a10696de1eb48b396b3c87b045f988b)."
+            },
+            {
+                "id": "1caa226c-926a-40b4-af8a-2c7eeb3d4acf",
+                "createdAt": "2026-03-13T00:33:12.353000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "387151be-1096-469a-ae28-a90b5af7a9a5",
+                "createdAt": "2026-03-13T00:33:12.349000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "e48a2154-92a2-4627-80b9-2c6c96ee2887",
+                "createdAt": "2026-03-13T00:32:31.330000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "8476127d-03b7-4cda-b72a-1500d88adeb7",
+                "createdAt": "2026-03-13T00:32:01.096000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task af4581b85cc447c189f50f31bcc330c9)."
+            },
+            {
+                "id": "133e7183-c95f-47e6-8faf-96d73e94dcbe",
+                "createdAt": "2026-03-13T00:30:32.203000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "01cb25d9-e0fd-489b-9154-fd355ade39ec",
+                "createdAt": "2026-03-13T00:30:32.199000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "f7b2e0cd-c857-4c54-9563-1fbc1e098d6d",
+                "createdAt": "2026-03-13T00:30:02.068000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "c5fb5431-838b-43c9-b789-03a89cf8d9a9",
+                "createdAt": "2026-03-13T00:29:32.189000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 4d571e6ba62e4edba8b70721a8c9d933)."
+            },
+            {
+                "id": "4fb822b7-e6dc-4030-8ece-0cfed1e00417",
+                "createdAt": "2026-03-13T00:26:50.987000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "3f000ac7-4bd7-43cc-824d-65faea374166",
+                "createdAt": "2026-03-13T00:26:50.982000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "1b699d2d-4033-4bf4-b32a-35dd40c57835",
+                "createdAt": "2026-03-13T00:26:10.833000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "bdc6ec92-4141-4f4b-944f-a54a9b62217a",
+                "createdAt": "2026-03-13T00:25:41.018000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task e4d34067daa24a4eb867ac5cc466afc9)."
+            },
+            {
+                "id": "b8a75466-bfc9-450d-ac94-4ecc010cb28b",
+                "createdAt": "2026-03-13T00:24:17.818000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "a92f3b96-e480-4d0f-83a7-64a295b8a058",
+                "createdAt": "2026-03-13T00:24:17.814000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "4ec9136c-81d0-4fd8-98b2-fd5596ae71df",
+                "createdAt": "2026-03-13T00:23:47.280000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "4825e3e9-f02a-4824-beb3-0cd944c1c83a",
+                "createdAt": "2026-03-13T00:23:17.181000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 2beefd1b928b4ba0901a51fb4e01208f)."
+            },
+            {
+                "id": "17c7f3f6-d390-401b-8302-fbbf8f7dd668",
+                "createdAt": "2026-03-13T00:20:28.672000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "b5599ade-6566-4da2-b795-128fc10c2d53",
+                "createdAt": "2026-03-13T00:20:28.668000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "020b0e69-c62e-4bb1-9b28-98c9a361ff54",
+                "createdAt": "2026-03-13T00:19:46.365000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "3961006d-7601-4454-b6f1-fefea97f7737",
+                "createdAt": "2026-03-13T00:19:16.593000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 5fe90b90350b4eb4b8ea3986b7893168)."
+            },
+            {
+                "id": "f2ced068-d0d8-41f1-9bbc-a1d4faa8604d",
+                "createdAt": "2026-03-13T00:18:04.579000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "78d639ee-70a4-4699-a32b-9c73123b3e8e",
+                "createdAt": "2026-03-13T00:18:04.576000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "b11f8f06-c43b-4942-968e-ca7c733706ae",
+                "createdAt": "2026-03-13T00:17:22.529000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "59948498-8f19-434e-aff5-7438f2be3a8a",
+                "createdAt": "2026-03-13T00:16:51.260000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 7a4706c00b704b209b2ce57fd812d1f8)."
+            },
+            {
+                "id": "cb10fa69-6be4-479d-a679-a187e5954f61",
+                "createdAt": "2026-03-13T00:14:05.943000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "7726279c-0316-46bf-a48f-94fde8d33d56",
+                "createdAt": "2026-03-13T00:14:05.939000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "ac37eff4-bcec-4b05-8ac9-f303f5a57909",
+                "createdAt": "2026-03-13T00:13:35.092000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "4618e343-589b-4521-9c97-d5177a3292f0",
+                "createdAt": "2026-03-13T00:13:04.291000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 821ac68868a142b291f99a204f8946c5)."
+            },
+            {
+                "id": "cf1557da-b1f4-4899-a816-5cc879741b71",
+                "createdAt": "2026-03-13T00:11:33.099000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "5f8a396c-65e5-48b8-9b22-ea107fc1a386",
+                "createdAt": "2026-03-13T00:11:33.095000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "98237f14-3f16-4818-a052-a8e1cdab55fc",
+                "createdAt": "2026-03-13T00:10:52.983000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "01d4844c-bf59-4acf-b3da-e811f0b8c291",
+                "createdAt": "2026-03-13T00:10:23.454000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 6ef6cf62d2ae420a86f1c1b571cf14b6)."
+            },
+            {
+                "id": "e3ecf28b-68bd-4d1f-8b87-8804852ad31b",
+                "createdAt": "2026-03-13T00:07:51.191000+05:30",
+                "message": "(service coreset-core-api-service, taskSet ecs-svc/2882825092595165048) has begun draining connections on 1 tasks."
+            },
+            {
+                "id": "da67ff54-bcd4-49e5-842a-1a14393b9a7d",
+                "createdAt": "2026-03-13T00:07:51.186000+05:30",
+                "message": "(service coreset-core-api-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "3a9ddba1-e287-4bd2-be47-1828d79c125c",
+                "createdAt": "2026-03-13T00:07:20.227000+05:30",
+                "message": "(service coreset-core-api-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:034237695834:targetgroup/coreset-api-tg/436e797ac84777e9)"
+            },
+            {
+                "id": "a623472d-9f4f-4e32-a6a4-fa620cb4374c",
+                "createdAt": "2026-03-13T00:06:49.826000+05:30",
+                "message": "(service coreset-core-api-service) has started 1 tasks: (task 77badc950c5a44938c9eb3ccc430327a)."
+            }
+        ],
+        "createdAt": "2026-03-05T23:05:22.120000+05:30",
+        "currentServiceRevisions": [
+            {
+                "arn": "arn:aws:ecs:ap-south-1:034237695834:service-revision/coreset-cluster/coreset-core-api-service/2420090961707161773",
+                "requestedTaskCount": 0,
+                "runningTaskCount": 0,
+                "pendingTaskCount": 0
+            },
+            {
+                "arn": "arn:aws:ecs:ap-south-1:034237695834:service-revision/coreset-cluster/coreset-core-api-service/2882825092595165048",
+                "requestedTaskCount": 1,
+                "runningTaskCount": 0,
+                "pendingTaskCount": 0
+            }
+        ],
+        "placementConstraints": [],
+        "placementStrategy": [],
+        "networkConfiguration": {
+            "awsvpcConfiguration": {
+                "subnets": [
+                    "subnet-03407bb44e9c8d342",
+                    "subnet-0b60d093f9f89e32d",
+                    "subnet-0fadd6c1c07a872d2"
+                ],
+                "securityGroups": [
+                    "sg-072cf06f31c54fca9"
+                ],
+                "assignPublicIp": "ENABLED"
+            }
+        },
+        "healthCheckGracePeriodSeconds": 0,
+        "schedulingStrategy": "REPLICA",
+        "deploymentController": {
+            "type": "ECS"
+        },
+        "createdBy": "arn:aws:iam::034237695834:root",
+        "enableECSManagedTags": false,
+        "propagateTags": "NONE",
+        "enableExecuteCommand": false,
+        "availabilityZoneRebalancing": "ENABLED",
+        "resourceManagementType": "CUSTOMER"
+    }
+}

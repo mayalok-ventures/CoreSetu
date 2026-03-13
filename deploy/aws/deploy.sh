@@ -8,12 +8,12 @@ set -e
 # CONFIGURATION - Edit these values before running
 # ============================================================
 REGION="ap-south-1"
-CLUSTER_NAME="Cluster0"
+CLUSTER_NAME="coreset-cluster"
 SERVICE_NAME="coreset-core-api-service"
 REPO_NAME="coreset-core-api"
 
-MONGO_URI="mongodb+srv://mayalokventures_db_user:ygD5FQi7fIPYg3jR@cluster0.j988j68.mongodb.net/coreset-app"
-JWT_SECRET="coresetu_prod_jwt_7f9a27c4e1b84c2f9d52a1b6f3809d17"
+MONGO_URI="mongodb+srv://mayalokventures_db_user:mflica2026kps@cluster0.j988j68.mongodb.net/coreset-app"
+JWT_SECRET="5d933696f65dd7d90d8f84ef6d3c5fc1c17a5808b048a5eede784828a9ff1476"
 CORS_ORIGINS="https://coresetu.com,https://coresetu.pages.dev,http://localhost:3000"
 GOOGLE_CLIENT_ID="6750906250-dtin51q0uodgp9rirad69far0p7md50e.apps.googleusercontent.com"
 GOOGLE_CLIENT_SECRET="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"
