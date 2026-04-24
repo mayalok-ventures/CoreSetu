@@ -13,6 +13,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [profileType, setProfileType] = useState('jobseeker');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -38,10 +39,19 @@ export default function RegisterPage() {
     if (password.length < 8) { setError('Password must be at least 8 characters'); return; }
     setIsLoading(true);
     try {
-      await register({ name, email, password });
+      await register({ name, email, password, profileType } as any);
       router.push('/');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Something went wrong');
+      console.error('Registration error:', err);
+      const data = err.response?.data;
+      if (typeof data === 'object' && data !== null) {
+        // Handle DRF field errors: {"email": ["..."], "password": ["..."]}
+        const firstKey = Object.keys(data)[0];
+        const firstError = Array.isArray(data[firstKey]) ? data[firstKey][0] : data[firstKey];
+        setError(typeof firstError === 'string' ? `${firstKey}: ${firstError}` : 'Signup failed. Please check your data.');
+      } else {
+        setError(err.response?.data?.message || err.message || 'Something went wrong');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -112,6 +122,21 @@ export default function RegisterPage() {
                 <FiMail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
                 <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="block w-full rounded-lg border border-stone-300 bg-white py-2.5 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" />
               </div>
+            </div>
+
+            <div>
+              <label htmlFor="profileType" className="block text-sm font-medium text-stone-700 mb-1">I am a...</label>
+              <select
+                id="profileType"
+                value={profileType}
+                onChange={(e) => setProfileType(e.target.value)}
+                className="block w-full rounded-lg border border-stone-300 bg-white py-2.5 px-4 text-sm text-stone-900 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              >
+                <option value="jobseeker">Jobseeker / Candidate</option>
+                <option value="company">Company / Recruiter</option>
+                <option value="college">College / University</option>
+                <option value="creator">Instructor / Creator</option>
+              </select>
             </div>
 
             <div>

@@ -2,7 +2,6 @@
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@repo/shared'],
-  output: 'export',
   images: { unoptimized: true },
   typescript: {
     ignoreBuildErrors: true,

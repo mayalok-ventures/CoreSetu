@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@shared/hooks/useAuth';
-import { profileApi } from '@shared/lib/api-client';
+import { profileApi, userSearchApi } from '@shared/lib/api-client';
 import Layout from '../../components/layout/Layout';
-import { FiArrowLeft, FiUser, FiBriefcase, FiBookOpen, FiPlay, FiShield, FiEye, FiMail, FiPhone, FiCheck, FiBell, FiLock, FiGlobe, FiMoon, FiSun, FiDownload, FiTrash2, FiLogOut, FiHelpCircle, FiInfo, FiBookmark } from 'react-icons/fi';
+import { FiArrowLeft, FiUser, FiBriefcase, FiBookOpen, FiPlay, FiShield, FiEye, FiMail, FiPhone, FiCheck, FiBell, FiLock, FiGlobe, FiMoon, FiSun, FiDownload, FiTrash2, FiLogOut, FiHelpCircle, FiInfo, FiBookmark, FiSearch, FiX } from 'react-icons/fi';
 
 type ProfileType = 'jobseeker' | 'company' | 'college' | 'creator';
 
@@ -33,6 +33,11 @@ export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [memberships, setMemberships] = useState<any[]>([]);
+  const [orgMembers, setOrgMembers] = useState<any[]>([]);
+  const [orgSearchQuery, setOrgSearchQuery] = useState('');
+  const [orgSearchResults, setOrgSearchResults] = useState<any[]>([]);
+  const [searchingOrgs, setSearchingOrgs] = useState(false);
   const initialized = useRef(false);
 
   useEffect(() => {
@@ -55,6 +60,13 @@ export default function SettingsPage() {
         if (s.emailNotifications !== undefined) setEmailNotifications(s.emailNotifications);
         if (s.darkMode !== undefined) setDarkMode(s.darkMode);
       }).catch(() => {});
+
+      // Fetch memberships
+      if (user.profileType === 'company' || user.profileType === 'college') {
+        profileApi.getOrgMembers().then(res => setOrgMembers(res.data)).catch(() => {});
+      } else {
+        profileApi.getMyMemberships().then(res => setMemberships(res.data)).catch(() => {});
+      }
     }
   }, [user]);
 
@@ -70,7 +82,8 @@ export default function SettingsPage() {
     setUsernameStatus('loading');
     const timer = setTimeout(async () => {
         try {
-            const res = await profileApi.apiClient.get(`/users/check-username?q=${username}`);
+            const { apiClient } = await import('@shared/lib/api-client');
+            const res = await apiClient.get(`/users/check-username?q=${username}`);
             setUsernameStatus(res.data.available ? 'available' : 'taken');
         } catch {
             setUsernameStatus('invalid');
@@ -132,6 +145,39 @@ export default function SettingsPage() {
     } catch (error) {
       console.error('Failed to download data', error);
     }
+  };
+
+  const handleSearchOrgs = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const q = e.target.value;
+    setOrgSearchQuery(q);
+    if (q.length < 2) {
+      setOrgSearchResults([]);
+      return;
+    }
+    setSearchingOrgs(true);
+    try {
+      const res = await userSearchApi.searchUsers(q, 1, 5);
+      // Filter only companies and colleges
+      const orgs = res.data.users.filter((u: any) => u.profileType === 'company' || u.profileType === 'college');
+      setOrgSearchResults(orgs);
+    } catch {} finally { setSearchingOrgs(false); }
+  };
+
+  const handleLinkOrg = async (orgId: string, orgName: string) => {
+    try {
+      const res = await profileApi.linkToOrganization(orgId, orgName);
+      setMemberships(prev => [...prev.filter(m => m.organizationId !== orgId), res.data]);
+      setOrgSearchQuery('');
+      setOrgSearchResults([]);
+    } catch {}
+  };
+
+  const handleUpdateMember = async (membershipId: string, status: 'verified' | 'rejected') => {
+    try {
+      if (!user) return;
+      await profileApi.updateMemberStatus(user.id, membershipId, status);
+      setOrgMembers(prev => prev.map(m => m._id === membershipId ? { ...m, status } : m));
+    } catch {}
   };
 
   if (isLoading || !user) {
@@ -218,6 +264,108 @@ export default function SettingsPage() {
                 {usernameStatus === 'idle' && <p className="mt-1.5 text-xs text-stone-400">This is your unique identifier used for mentions and your public profile URL.</p>}
             </div>
           </div>
+        </div>
+
+        {/* Organization Memberships */}
+        <div className="bg-white rounded-2xl border border-stone-200/60 shadow-sm p-5">
+          <h2 className="text-sm font-semibold text-stone-700 mb-4 flex items-center gap-2">
+            <FiBriefcase className="w-4 h-4 text-brand-500" /> Organization & Memberships
+          </h2>
+          {profileType === 'company' || profileType === 'college' ? (
+            <div className="space-y-4">
+              <p className="text-xs text-stone-500">Manage users who claim to work or study at your organization.</p>
+              {orgMembers.length === 0 ? (
+                <p className="text-sm text-stone-400 italic">No member requests yet.</p>
+              ) : (
+                <div className="space-y-3">
+                  {orgMembers.map(m => (
+                    <div key={m._id} className="flex items-center justify-between p-3 rounded-xl border border-stone-100 bg-stone-50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold text-xs overflow-hidden">
+                          {m.userId.avatar ? <img src={m.userId.avatar} className="w-full h-full object-cover" /> : m.userId.name?.[0] || 'U'}
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-stone-800">{m.userId.name || m.userId.username}</p>
+                          <p className="text-[10px] text-stone-400 capitalize">{m.status} • {m.role}</p>
+                        </div>
+                      </div>
+                      {m.status === 'pending' && (
+                        <div className="flex items-center gap-2">
+                          <button onClick={() => handleUpdateMember(m._id, 'verified')} className="p-1.5 rounded-lg bg-green-100 text-green-700 hover:bg-green-200"><FiCheck className="w-4 h-4" /></button>
+                          <button onClick={() => handleUpdateMember(m._id, 'rejected')} className="p-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-200"><FiX className="w-4 h-4" /></button>
+                        </div>
+                      )}
+                      {m.status === 'verified' && <span className="text-xs font-semibold text-green-600 px-2 py-1 bg-green-50 rounded-lg">Verified</span>}
+                      {m.status === 'rejected' && <span className="text-xs font-semibold text-red-600 px-2 py-1 bg-red-50 rounded-lg">Rejected</span>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-xs text-stone-500">Link your profile to an organization to get a verified badge on your profile.</p>
+              
+              {/* Current memberships */}
+              {memberships.length > 0 && (
+                <div className="space-y-2 mb-4">
+                  <p className="text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">Your Links</p>
+                  {memberships.map(m => (
+                    <div key={m._id} className="flex items-center justify-between p-3 rounded-xl border border-stone-100 bg-stone-50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold text-xs overflow-hidden">
+                          {m.organizationId?.avatar ? <img src={m.organizationId.avatar} className="w-full h-full object-cover" /> : m.orgName?.[0] || 'C'}
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-stone-800">{m.orgName || m.organizationId?.name || 'Organization'}</p>
+                          <p className="text-[10px] text-stone-400 capitalize">{m.status}</p>
+                        </div>
+                      </div>
+                      {m.status === 'verified' && <FiCheck className="w-5 h-5 text-green-500" />}
+                      {m.status === 'pending' && <FiShield className="w-4 h-4 text-orange-400" />}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Request link */}
+              <div className="relative">
+                <div className="flex items-center border border-stone-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand-500/20 focus-within:border-brand-500 transition-all">
+                  <div className="pl-3"><FiSearch className="text-stone-400 w-4 h-4" /></div>
+                  <input
+                    type="text"
+                    value={orgSearchQuery}
+                    onChange={handleSearchOrgs}
+                    placeholder="Search for your company or college..."
+                    className="w-full py-2.5 px-3 text-sm outline-none"
+                  />
+                  {searchingOrgs && <div className="pr-3"><div className="w-4 h-4 border-2 border-stone-300 border-t-brand-500 rounded-full animate-spin" /></div>}
+                </div>
+                {orgSearchResults.length > 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-stone-200 rounded-xl shadow-lg z-10 max-h-48 overflow-y-auto">
+                    {orgSearchResults.map(org => (
+                      <button
+                        key={org.id}
+                        onClick={() => handleLinkOrg(org.id, org.name || org.username)}
+                        className="w-full flex items-center justify-between p-3 hover:bg-stone-50 transition text-left border-b border-stone-50 last:border-0"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-brand-50 flex items-center justify-center text-brand-600 font-bold text-xs overflow-hidden">
+                            {org.avatar ? <img src={org.avatar} className="w-full h-full object-cover" /> : org.name?.[0] || 'O'}
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-stone-800">{org.name || org.username}</p>
+                            <p className="text-[10px] text-stone-400 capitalize">{org.profileType}</p>
+                          </div>
+                        </div>
+                        <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded-lg">Request Link</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Visibility */}

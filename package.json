@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "cd frontend/packages/web && npm run dev",
-    "dev:backend": "cd backend/core-api && npm run start:dev",
+    "dev:backend": "cd backend && docker compose build && docker compose up",
     "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev\""
   },
   "devDependencies": {

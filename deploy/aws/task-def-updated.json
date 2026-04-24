@@ -1,5 +1,5 @@
 {
-  "family": "coreset-core-api",
+  "family": "coreset-django-api",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "512",
@@ -7,8 +7,8 @@
   "executionRoleArn": "arn:aws:iam::034237695834:role/ecsTaskExecutionRole",
   "containerDefinitions": [
     {
-      "name": "coreset-core-api",
-      "image": "034237695834.dkr.ecr.ap-south-1.amazonaws.com/coreset-core-api:latest",
+      "name": "coreset-django-api",
+      "image": "034237695834.dkr.ecr.ap-south-1.amazonaws.com/coreset-django-api:latest",
       "essential": true,
       "portMappings": [
         {
@@ -18,18 +18,22 @@
       ],
       "environment": [
         { "name": "PORT", "value": "4000" },
-        { "name": "MONGODB_URI", "value": "mongodb+srv://mayalokventures:mflica2026@cluster0.j988j68.mongodb.net/coreset-app" },
         { "name": "JWT_SECRET", "value": "daada190e2f129d19f923048d4a43107c4ef466c660951a21eeca089d9d022da5181401c41ceb5418b0c0cdf000aa334d49f660a108c209a5db62741e7527877" },
         { "name": "CORS_ORIGINS", "value": "https://coresetu.com,https://www.coresetu.com,https://coresetu.pages.dev,http://localhost:3000" },
-        { "name": "GOOGLE_CLIENT_ID", "value": "6750906250-dtin51q0uodgp9rirad69far0p7md50e.apps.googleusercontent.com" },
-        { "name": "GOOGLE_CLIENT_SECRET", "value": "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" },
+        { "name": "GOOGLE_CLIENT_ID", "value": "__GOOGLE_CLIENT_ID__" },
+        { "name": "GOOGLE_CLIENT_SECRET", "value": "__GOOGLE_CLIENT_SECRET__" },
         { "name": "FRONTEND_URL", "value": "https://coresetu.com" },
-        { "name": "NODE_ENV", "value": "production" }
+        { "name": "DB_HOST", "value": "postgres" },
+        { "name": "DB_PORT", "value": "5432" },
+        { "name": "DB_NAME", "value": "coresetu" },
+        { "name": "DB_USER", "value": "postgres" },
+        { "name": "DB_PASSWORD", "value": "__DB_PASSWORD__" },
+        { "name": "REDIS_URL", "value": "redis://redis:6379/0" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/coreset-core-api",
+          "awslogs-group": "/ecs/coreset-django-api",
           "awslogs-region": "ap-south-1",
           "awslogs-stream-prefix": "ecs"
         }

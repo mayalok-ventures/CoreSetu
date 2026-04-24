@@ -3,36 +3,26 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@shared/hooks/useAuth';
 import { profileApi, feedApi, apiClient, jobsApi } from '@shared/lib/api-client';
 import Layout from '../../components/layout/Layout';
+import TrustBadge from '../../components/profile/TrustBadge';
+import VerificationBadges from '../../components/profile/VerificationBadges';
+import AvailabilityBadge from '../../components/profile/AvailabilityBadge';
+import {
+  MetaInfo, SocialLinks as SocialLinksDisplay, SkillsSection, ExperienceSection, EducationSection,
+  LanguagesSection, CertificatesSection, ResumeSection, EndorsementsSection,
+  InterestTagsSection, CultureSection, HiringRolesSection, FeaturedContentSection,
+  SectionCard,
+} from '../../components/profile/ProfileSections';
 import {
   FiEdit2, FiMapPin, FiLink, FiCalendar, FiGrid, FiBookmark,
   FiX, FiCamera, FiPhone, FiBriefcase, FiBook, FiPlus, FiTrash2,
   FiGithub, FiLinkedin, FiTwitter, FiHash, FiGlobe, FiMail, FiSettings,
   FiPlay, FiAward, FiBookOpen, FiUsers, FiImage, FiMessageCircle,
+  FiShield, FiTarget,
 } from 'react-icons/fi';
 import { format } from 'date-fns';
 import { Post } from '@shared/types/feed';
+import type { ExperienceEntry, EducationEntry, SocialLinks } from '@shared/types/user';
 import PostCard from '../../components/feed/PostCard';
-
-interface ExperienceEntry {
-  title: string;
-  company: string;
-  startDate: string;
-  endDate?: string;
-  current?: boolean;
-}
-
-interface EducationEntry {
-  school: string;
-  degree: string;
-  field?: string;
-  year?: string;
-}
-
-interface SocialLinks {
-  github?: string;
-  linkedin?: string;
-  twitter?: string;
-}
 
 interface EditFormState {
   name: string;
@@ -49,6 +39,17 @@ interface EditFormState {
   socialLinks: SocialLinks;
   experience: ExperienceEntry[];
   education: EducationEntry[];
+  languages: string[];
+  availability: string;
+  interestTags: string[];
+  careerGoal: string;
+  industry: string;
+  teamSize: string;
+  hiringStatus: string;
+  departments: string[];
+  affiliations: string[];
+  expertiseAreas: string[];
+  culture: { environment: string; values: string; benefits: string; vibe: string };
 }
 
 const defaultEditForm: EditFormState = {
@@ -58,6 +59,17 @@ const defaultEditForm: EditFormState = {
   socialLinks: { github: '', linkedin: '', twitter: '' },
   experience: [],
   education: [],
+  languages: [],
+  availability: 'not_set',
+  interestTags: [],
+  careerGoal: '',
+  industry: '',
+  teamSize: '',
+  hiringStatus: 'not_set',
+  departments: [],
+  affiliations: [],
+  expertiseAreas: [],
+  culture: { environment: '', values: '', benefits: '', vibe: '' },
 };
 
 function UserComments({ userId }: { userId: string }) {
@@ -133,6 +145,17 @@ export default function ProfilePage() {
           socialLinks: { github: '', linkedin: '', twitter: '', ...(res.data.socialLinks || {}) },
           experience: res.data.experience || [],
           education: res.data.education || [],
+          languages: res.data.languages || [],
+          availability: res.data.availability || 'not_set',
+          interestTags: res.data.interestTags || [],
+          careerGoal: res.data.careerGoal || '',
+          industry: res.data.industry || '',
+          teamSize: res.data.teamSize || '',
+          hiringStatus: res.data.hiringStatus || 'not_set',
+          departments: res.data.departments || [],
+          affiliations: res.data.affiliations || [],
+          expertiseAreas: res.data.expertiseAreas || [],
+          culture: { environment: '', values: '', benefits: '', vibe: '', ...(res.data.culture || {}) },
         });
       }).catch(console.error);
     }
@@ -322,11 +345,14 @@ export default function ProfilePage() {
 
   const actionButtons = (
     <div className="flex items-center gap-2">
+      <button onClick={() => router.push('/dashboard/verify')} className="px-3 sm:px-5 py-2 text-sm font-medium text-white bg-brand-600 rounded-xl hover:bg-brand-700 transition flex items-center gap-1.5 shadow-sm" title="Verify your identity and skills">
+        <FiShield className="w-4 h-4" /> <span className="hidden sm:inline">Verify</span>
+      </button>
       <button onClick={() => router.push('/profile/settings')} className="p-2 text-stone-400 border border-stone-200 rounded-xl hover:bg-stone-50 hover:text-stone-600 transition shadow-sm">
         <FiSettings className="w-4 h-4" />
       </button>
-      <button onClick={() => setShowEditModal(true)} className="px-5 py-2 text-sm font-medium text-brand-600 border border-brand-200 rounded-xl hover:bg-brand-50 transition flex items-center gap-1.5 shadow-sm">
-        <FiEdit2 className="w-4 h-4" /> Edit Profile
+      <button onClick={() => setShowEditModal(true)} className="px-3 sm:px-5 py-2 text-sm font-medium text-brand-600 border border-brand-200 rounded-xl hover:bg-brand-50 transition flex items-center gap-1.5 shadow-sm">
+        <FiEdit2 className="w-4 h-4" /> <span className="hidden sm:inline">Edit Profile</span><span className="sm:hidden">Edit</span>
       </button>
     </div>
   );
@@ -456,10 +482,15 @@ export default function ProfilePage() {
                   {actionButtons}
                 </div>
                 <h1 className="text-2xl font-bold text-stone-900">{display.name || 'User'}</h1>
-                {display.headline && <p className="text-sm text-stone-500 mt-0.5">{display.headline}</p>}
+                <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                  <TrustBadge trustScore={display.trustScore || 0} trustLevel={display.trustLevel || 'silver'} compact />
+                  <AvailabilityBadge availability={display.availability} profileType={pType} />
+                </div>
+                {display.headline && <p className="text-sm text-stone-500 mt-1">{display.headline}</p>}
                 {(display.jobTitle || display.company) && (
                   <p className="text-sm text-stone-400 mt-0.5 flex items-center gap-1"><FiBriefcase className="w-3.5 h-3.5" />{display.jobTitle}{display.jobTitle && display.company ? ' at ' : ''}{display.company}</p>
                 )}
+                <div className="mt-2"><VerificationBadges verification={display.verification} profileType={pType} /></div>
                 {metaInfo}
                 {socialLinksEl}
                 {display.bio && <p className="mt-4 text-sm text-stone-600 leading-relaxed whitespace-pre-wrap bg-stone-50/50 rounded-xl p-4 border border-stone-100">{display.bio}</p>}

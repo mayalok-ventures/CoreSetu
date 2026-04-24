@@ -3,8 +3,8 @@
 ## 🚀 Ready for Deployment
 
 ### ✅ Build Status
-- **Backend**: ✅ Built successfully
-- **Frontend**: ✅ Built successfully (18 static pages)
+- **Backend**: ✅ Django + Celery (Docker Compose)
+- **Frontend**: ✅ Next.js (static/SSR)
 - **Git**: ✅ Latest changes pushed to origin/main
 
 ### 📋 Deployment Steps
@@ -12,43 +12,39 @@
 #### 1. Backend Deployment
 ```bash
 # On your server
-cd /path/to/coresetu/backend/core-api
-git pull origin main
-npm install --production
-cp .env.production .env
-npm run build
-npm start
+cd /path/to/coresetu/backend
+docker compose up --build -d
 ```
+
+This starts:
+- **Postgres** (port 5432)
+- **Redis** (port 6379)
+- **Django API** via Daphne (port 4000) — runs migrations automatically
+- **Celery Worker** — background task processing
+- **Celery Beat** — scheduled tasks
 
 #### 2. Frontend Deployment
 ```bash
 # On your server
 cd /path/to/coresetu/frontend/packages/web
-git pull origin main
 npm install
 npm run build
-# Copy .next folder to your web server
+npm start
 ```
 
-#### 3. MongoDB Atlas Setup
-1. Go to https://cloud.mongodb.com/
-2. Network Access → Add IP: `0.0.0.0/0` (allow all)
-3. Database Access → Verify user: `mayalokventures`
-4. Cluster Status → Ensure active
-
-#### 4. Environment Variables
-Production `.env` is ready in `.env.production`
+#### 3. Environment Variables
+- Backend: configure `backend/django-api/.env`
+- Frontend: configure `frontend/packages/web/.env.local`
 
 ### 🎯 What Will Work
 - ✅ Manual signup (email/password)
 - ✅ Google OAuth signup
 - ✅ User authentication
-- ✅ All features (chat, jobs, knowledge, etc.)
+- ✅ All features (chat, jobs, knowledge, feed, etc.)
 
 ### 🌐 URLs
 - **Frontend**: https://coresetu.com
 - **Backend API**: https://coresetu.com/api
-- **Google OAuth**: https://coresetu.com/auth/google/callback
 
 ### 🎉 Success Criteria
 After deployment, users should be able to:
@@ -60,7 +56,8 @@ After deployment, users should be able to:
 
 ## 📞 Support
 If any issues occur, check:
-1. MongoDB Atlas connection
-2. Environment variables
-3. Server logs
-4. CORS configuration
+1. Postgres connection
+2. Redis connection
+3. Environment variables
+4. Docker logs (`docker compose logs -f`)
+5. CORS configuration

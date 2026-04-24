@@ -9,14 +9,12 @@ set -e
 # ============================================================
 REGION="ap-south-1"
 CLUSTER_NAME="coreset-cluster"
-SERVICE_NAME="coreset-core-api-service"
-REPO_NAME="coreset-core-api"
-
-MONGO_URI="mongodb+srv://mayalokventures_db_user:mflica2026kps@cluster0.j988j68.mongodb.net/coreset-app"
+SERVICE_NAME="coreset-django-api-service"
+REPO_NAME="coreset-django-api"
 JWT_SECRET="5d933696f65dd7d90d8f84ef6d3c5fc1c17a5808b048a5eede784828a9ff1476"
 CORS_ORIGINS="https://coresetu.com,https://coresetu.pages.dev,http://localhost:3000"
-GOOGLE_CLIENT_ID="6750906250-dtin51q0uodgp9rirad69far0p7md50e.apps.googleusercontent.com"
-GOOGLE_CLIENT_SECRET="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"
+GOOGLE_CLIENT_ID="6750906250-qka02d02j1mfka2hbqhmn2skne9lcii5.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET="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"
 FRONTEND_URL="https://coresetu.com"
 
 echo ""
@@ -42,7 +40,7 @@ fi
 
 # Step 3: Build Docker Image
 echo "[3/10] Building Docker Image..."
-cd backend/core-api
+cd backend/django-api
 docker build -t "$REPO_NAME:latest" .
 cd ../..
 echo "  Docker image built."
@@ -56,7 +54,7 @@ echo "  Image pushed: $IMAGE_URI"
 
 # Step 5: Create CloudWatch Log Group
 echo "[5/10] Creating CloudWatch Log Group..."
-aws logs create-log-group --log-group-name "/ecs/coreset-core-api" --region "$REGION" 2>/dev/null || true
+aws logs create-log-group --log-group-name "/ecs/coreset-django-api" --region "$REGION" 2>/dev/null || true
 echo "  Log group ready."
 
 # Step 6: Create IAM Execution Role
@@ -155,7 +153,6 @@ echo "[10/10] Registering Task Definition & Creating Service..."
 TASK_DEF=$(cat deploy/aws/task-definition.json)
 TASK_DEF=$(echo "$TASK_DEF" | sed "s|__EXECUTION_ROLE_ARN__|$EXECUTION_ROLE_ARN|g")
 TASK_DEF=$(echo "$TASK_DEF" | sed "s|__IMAGE_URI__|$IMAGE_URI|g")
-TASK_DEF=$(echo "$TASK_DEF" | sed "s|__MONGODB_URI__|$MONGO_URI|g")
 TASK_DEF=$(echo "$TASK_DEF" | sed "s|__JWT_SECRET__|$JWT_SECRET|g")
 TASK_DEF=$(echo "$TASK_DEF" | sed "s|__CORS_ORIGINS__|$CORS_ORIGINS|g")
 TASK_DEF=$(echo "$TASK_DEF" | sed "s|__GOOGLE_CLIENT_ID__|$GOOGLE_CLIENT_ID|g")
@@ -172,17 +169,17 @@ echo "  Task definition registered."
 # Create or Update Service
 EXISTING_SERVICE=$(aws ecs describe-services --cluster "$CLUSTER_NAME" --services "$SERVICE_NAME" --region "$REGION" --query "services[?status=='ACTIVE'].serviceName" --output text 2>/dev/null || echo "")
 if [ "$EXISTING_SERVICE" = "$SERVICE_NAME" ]; then
-    aws ecs update-service --cluster "$CLUSTER_NAME" --service "$SERVICE_NAME" --task-definition "coreset-core-api" --force-new-deployment --region "$REGION" > /dev/null
+    aws ecs update-service --cluster "$CLUSTER_NAME" --service "$SERVICE_NAME" --task-definition "coreset-django-api" --force-new-deployment --region "$REGION" > /dev/null
     echo "  Service updated with new deployment."
 else
     aws ecs create-service \
         --cluster "$CLUSTER_NAME" \
         --service-name "$SERVICE_NAME" \
-        --task-definition "coreset-core-api" \
+        --task-definition "coreset-django-api" \
         --desired-count 1 \
         --launch-type FARGATE \
         --network-configuration "awsvpcConfiguration={subnets=[$SUBNETS],securityGroups=[$ECS_SG_ID],assignPublicIp=ENABLED}" \
-        --load-balancers "targetGroupArn=$TG_ARN,containerName=coreset-core-api,containerPort=4000" \
+        --load-balancers "targetGroupArn=$TG_ARN,containerName=coreset-django-api,containerPort=4000" \
         --region "$REGION" > /dev/null
     echo "  Service created."
 fi

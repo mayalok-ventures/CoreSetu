@@ -1,20 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { apiClient, setAuthToken } from '../lib/api-client';
-
-export interface User {
-  id: string;
-  email: string;
-  name?: string;
-  avatar?: string;
-  bannerImage?: string;
-  headline?: string;
-  bio?: string;
-  location?: string;
-  website?: string;
-  profileType?: 'jobseeker' | 'company' | 'college' | 'creator';
-  postCount?: number;
-  createdAt?: string;
-}
+export type { User } from '../types/user';
+import type { User } from '../types/user';
 
 interface LoginCredentials {
   email: string;

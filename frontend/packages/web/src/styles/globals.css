@@ -1,9 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
   @apply bg-surface-50 text-stone-800 antialiased;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', 'Space Grotesk', system-ui, sans-serif;
 }
 
 ::selection {
@@ -16,6 +23,55 @@ body {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ─── Skeleton Shimmer ─── */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e7e5e4 25%, #f5f5f4 50%, #e7e5e4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.dark .skeleton-shimmer {
+  background: linear-gradient(90deg, #25262b 25%, #35373d 50%, #25262b 75%);
+  background-size: 200% 100%;
+}
+
+/* ─── Trust Badge Rings ─── */
+.trust-ring-silver {
+  border: 3px solid #C0C0C0;
+}
+.trust-ring-gold {
+  border: 3px solid #F5A623;
+  box-shadow: 0 0 8px rgba(245, 166, 35, 0.4);
+}
+.trust-ring-apex {
+  border: 3px solid #00C2FF;
+  animation: apex-pulse 2s ease-in-out infinite;
+}
+@keyframes apex-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ─── Post Type Tags ─── */
+.post-type-badge {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider;
+}
+
+/* ─── Feed Tab Pills ─── */
+.feed-tab {
+  @apply px-4 py-2 rounded-full text-sm font-semibold transition-all;
+}
+.feed-tab-active {
+  @apply bg-brand-600 text-white shadow-sm;
+}
+.feed-tab-inactive {
+  color: #78716c;
+}
+.feed-tab-inactive:hover {
+  color: #44403c;
+  background-color: #f5f5f4;
 }
 
 /* ─── Dark Mode ─── */
@@ -126,3 +182,13 @@ body {
 .dark .from-stone-800 { --tw-gradient-from: #1a1b1e; }
 .dark .via-stone-700 { --tw-gradient-stops: var(--tw-gradient-from), #25262b, var(--tw-gradient-to); }
 .dark .to-stone-600 { --tw-gradient-to: #2c2e33; }
+
+/* Dark mode for feed-specific */
+.dark .feed-tab-inactive { color: #9ca3af; }
+.dark .feed-tab-inactive:hover { color: #e5e7eb; background-color: #2c2e33; }
+.dark .skeleton-shimmer {
+  background: linear-gradient(90deg, #25262b 25%, #35373d 50%, #25262b 75%);
+  background-size: 200% 100%;
+}
+
+@import './messaging.css';

@@ -1,0 +1,73 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: coresetu
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  django-api:
+    build: ./django-api
+    command: sh -c "python manage.py makemigrations users messaging relationships feed hashtags jobs knowledge notifications upload profiles skills verification && python manage.py migrate && daphne -b 0.0.0.0 -p 4000 coresetu.asgi:application"
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./django-api/.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: coresetu
+      DB_USER: postgres
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+
+  celery-worker:
+    build: ./django-api
+    command: celery -A coresetu worker -l info
+    env_file:
+      - ./django-api/.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: coresetu
+      DB_USER: postgres
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+
+  celery-beat:
+    build: ./django-api
+    command: celery -A coresetu beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    env_file:
+      - ./django-api/.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: coresetu
+      DB_USER: postgres
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+
+#  ai-service:
+#    build: ./ai-service
+#    env_file:
+#      - ./django-api/.env
+
+volumes:
+  postgres_data:

@@ -3,15 +3,14 @@
 
 param(
     [string]$Region = "ap-south-1",
-    [string]$MongoUri = "mongodb+srv://mayalokventures_db_user:mflica2026kps@cluster0.j988j68.mongodb.net/coreset-app",
     [string]$JwtSecret = "5d933696f65dd7d90d8f84ef6d3c5fc1c17a5808b048a5eede784828a9ff1476",
     [string]$CorsOrigins = "https://coresetu.com,https://coresetu.pages.dev,http://localhost:3000",
-    [string]$GoogleClientId = "6750906250-dtin51q0uodgp9rirad69far0p7md50e.apps.googleusercontent.com",
-    [string]$GoogleClientSecret = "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",
+    [string]$GoogleClientId = "6750906250-qka02d02j1mfka2hbqhmn2skne9lcii5.apps.googleusercontent.com",
+    [string]$GoogleClientSecret = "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",
     [string]$FrontendUrl = "https://coresetu.com",
     [string]$ClusterName = "coreset-cluster",
-    [string]$ServiceName = "coreset-core-api-service",
-    [string]$RepoName = "coreset-core-api"
+    [string]$ServiceName = "coreset-django-api-service",
+    [string]$RepoName = "coreset-django-api"
 )
 
 $ErrorActionPreference = "Continue"
@@ -42,7 +41,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # Step 3: Build Docker Image
 Write-Host "[3/10] Building Docker Image..." -ForegroundColor Yellow
-Push-Location "backend/core-api"
+Push-Location "backend/django-api"
 docker build -t "${RepoName}:latest" .
 if ($LASTEXITCODE -ne 0) { Write-Host "Docker build failed!" -ForegroundColor Red; Pop-Location; exit 1 }
 Pop-Location
@@ -58,7 +57,7 @@ Write-Host "  Image pushed: $ImageUri" -ForegroundColor Green
 
 # Step 5: Create CloudWatch Log Group
 Write-Host "[5/10] Creating CloudWatch Log Group..." -ForegroundColor Yellow
-aws logs create-log-group --log-group-name "/ecs/coreset-core-api" --region $Region 2>$null
+aws logs create-log-group --log-group-name "/ecs/coreset-django-api" --region $Region 2>$null
 Write-Host "  Log group ready." -ForegroundColor Green
 
 # Step 6: Create IAM Execution Role
@@ -160,7 +159,6 @@ Write-Host "[10/10] Registering Task Definition & Creating Service..." -Foregrou
 $taskDefJson = Get-Content "deploy/aws/task-definition.json" -Raw
 $taskDefJson = $taskDefJson -replace "__EXECUTION_ROLE_ARN__", $ExecutionRoleArn
 $taskDefJson = $taskDefJson -replace "__IMAGE_URI__", $ImageUri
-$taskDefJson = $taskDefJson -replace "__MONGODB_URI__", $MongoUri
 $taskDefJson = $taskDefJson -replace "__JWT_SECRET__", $JwtSecret
 $taskDefJson = $taskDefJson -replace "__CORS_ORIGINS__", $CorsOrigins
 $taskDefJson = $taskDefJson -replace "__GOOGLE_CLIENT_ID__", $GoogleClientId
@@ -182,18 +180,18 @@ Write-Host "  Task definition registered." -ForegroundColor Green
 # Create or Update Service
 $existingService = aws ecs describe-services --cluster $ClusterName --services $ServiceName --region $Region --query "services[?status=='ACTIVE'].serviceName" --output text 2>&1
 if ($existingService -eq $ServiceName) {
-    aws ecs update-service --cluster $ClusterName --service $ServiceName --task-definition "coreset-core-api" --force-new-deployment --region $Region | Out-Null
+    aws ecs update-service --cluster $ClusterName --service $ServiceName --task-definition "coreset-django-api" --force-new-deployment --region $Region | Out-Null
     Write-Host "  Service updated with new deployment." -ForegroundColor Green
 } else {
     $networkConfig = "awsvpcConfiguration={subnets=[$Subnets],securityGroups=[$EcsSgId],assignPublicIp=ENABLED}"
     aws ecs create-service `
         --cluster $ClusterName `
         --service-name $ServiceName `
-        --task-definition "coreset-core-api" `
+        --task-definition "coreset-django-api" `
         --desired-count 1 `
         --launch-type FARGATE `
         --network-configuration $networkConfig `
-        --load-balancers "targetGroupArn=$TgArn,containerName=coreset-core-api,containerPort=4000" `
+        --load-balancers "targetGroupArn=$TgArn,containerName=coreset-django-api,containerPort=4000" `
         --region $Region | Out-Null
     Write-Host "  Service created." -ForegroundColor Green
 }
